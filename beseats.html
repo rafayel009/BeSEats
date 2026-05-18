@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Beseats — Dhaka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1a1208;
+      --cream: #f5f0e8;
+      --warm: #e8dcc8;
+      --gold: #c8943a;
+      --rust: #b84c2a;
+      --muted: #7a6e60;
+      --card: #faf7f2;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.5;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(200,148,58,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      padding: 0.4rem 1.2rem;
+      border-radius: 100px;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+
+    .logo-wrap {
+      opacity: 0;
+      animation: fadeUp 0.9s 0.4s forwards;
+      margin-bottom: 1rem;
+    }
+
+    .logo-circle {
+      width: 72px; height: 72px;
+      border: 2.5px solid var(--ink);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.2rem;
+      position: relative;
+    }
+
+    .logo-circle svg { width: 34px; height: 34px; }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 14vw, 7rem);
+      font-weight: 700;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    h1 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--rust);
+    }
+
+    .tagline {
+      opacity: 0;
+      animation: fadeUp 0.9s 0.8s forwards;
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 1.2rem;
+    }
+
+    .cta-row {
+      opacity: 0;
+      animation: fadeUp 0.9s 1s forwards;
+      display: flex;
+      gap: 1rem;
+      margin-top: 2.8rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      border-radius: 100px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--cream);
+      box-shadow: 0 4px 20px rgba(26,18,8,0.18);
+    }
+    .btn-primary:hover { box-shadow: 0 8px 30px rgba(26,18,8,0.28); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+    }
+    .btn-outline:hover { background: var(--ink); color: var(--cream); }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--muted);
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeUp 1s 1.4s forwards;
+    }
+
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s 1.8s infinite;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0 1.5rem;
+      max-width: 700px;
+      margin: 0 auto 3rem;
+    }
+    .divider-line { flex: 1; height: 1px; background: var(--warm); }
+    .divider-dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; }
+
+    /* ── MENU SECTION ── */
+    .menu-section {
+      padding: 5rem 1.5rem;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      text-align: center;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .category {
+      margin-bottom: 3.5rem;
+    }
+
+    .cat-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .cat-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      white-space: nowrap;
+    }
+
+    .cat-line { flex: 1; height: 1px; background: var(--warm); }
+
+    .item-grid {
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 1rem 1.2rem;
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px solid var(--warm);
+      transition: border-color 0.2s, transform 0.2s;
+      gap: 1rem;
+    }
+
+    .item:hover {
+      border-color: var(--gold);
+      transform: translateX(4px);
+    }
+
+    .item-left { flex: 1; min-width: 0; }
+
+    .item-name {
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .item-desc {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .item-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--rust);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ── ORDER SECTION ── */
+    .order-section {
+      padding: 5rem 1.5rem;
+      background: var(--ink);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .order-section::before {
+      content: '';
+      position: absolute;
+      top: -100px; left: 50%;
+      transform: translateX(-50%);
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(200,148,58,0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .order-section .section-label { color: var(--gold); }
+
+    .order-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      color: var(--cream);
+      margin-bottom: 0.8rem;
+    }
+
+    .order-sub {
+      color: rgba(245,240,232,0.5);
+      font-size: 0.85rem;
+      margin-bottom: 2.5rem;
+      max-width: 360px;
+      margin-left: auto; margin-right: auto;
+    }
+
+    .order-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--ink);
+      box-shadow: 0 4px 24px rgba(200,148,58,0.35);
+    }
+    .btn-gold:hover { box-shadow: 0 8px 32px rgba(200,148,58,0.5); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--cream);
+      border: 1.5px solid rgba(245,240,232,0.25);
+    }
+    .btn-ghost:hover { border-color: var(--cream); background: rgba(245,240,232,0.06); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      border-top: 1px solid var(--warm);
+    }
+
+    footer a { color: var(--gold); text-decoration: none; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; }
+      50%       { opacity: 1; }
+    }
+
+    /* Intersection observer reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s, transform 0.6s;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="badge">☞ Cloud Kitchen · Dhaka, Bangladesh</span>
+
+  <div class="logo-wrap">
+    <div class="logo-circle">
+      <!-- Fork & knife icon -->
+      <svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="17" cy="17" r="16" stroke="#1a1208" stroke-width="1.5"/>
+        <rect x="11" y="7" width="2" height="8" rx="1" fill="#1a1208"/>
+        <rect x="15" y="7" width="2" height="8" rx="1" fill="#1a1208"/>
+        <rect x="13" y="15" width="2" height="1" rx="0.5" fill="#1a1208"/>
+        <rect x="13" y="16" width="2" height="11" rx="1" fill="#1a1208"/>
+        <path d="M21 7v5a2 2 0 0 0 2 2v9a1 1 0 0 1-2 0V14a2 2 0 0 0-2-2V7h2z" fill="#1a1208"/>
+      </svg>
+    </div>
+  </div>
+
+  <div style="opacity:0;animation:fadeUp 0.9s 0.55s forwards">
+    <h1>Bes<em>eats</em></h1>
+  </div>
+
+  <p class="tagline">Burgers · Shawarmas · Fries · Pound Cakes</p>
+
+  <div class="cta-row">
+    <a href="tel:01798690694" class="btn btn-primary">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.05 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16l.92.92z"/></svg>
+      Call to Order
+    </a>
+    <a href="https://facebook.com/BeseatsHDhaka" target="_blank" class="btn btn-outline">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      Follow Us
+    </a>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Menu</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section">
+  <p class="section-label reveal">Our Menu</p>
+  <h2 class="section-title reveal">What we're serving</h2>
+
+  <!-- BURGERS & SHAWARMAS -->
+  <div class="category reveal">
+    <div class="cat-header">
+      <span class="cat-name">Burgers & Shawarmas</span>
+      <div class="cat-line"></div>
+    </div>
+    <div class="item-grid">
+      <div class="item">
+        <div class="item-left">
+          <div class="item-name">Chicken Burger</div>
+          <div class="item-desc">Classic breaded chicken patty, lettuce, mayo, soft bun</div>
+        </div>
+        <div class="item-price">170৳</div>
+      </div>
+      <div class="item">
+        <div class="item-left">
+          <div class="item-name">Double Patty Burger</div>
+          <div class="item-desc">Two juicy grilled chicken patties, cheese, secret sauce, caramelized onions</div>
+        </div>
+        <div class="item-price">280৳</div>
+      </div>
+      <div class="item">
+        <div class="item-left">
+          <div class="item-name">Cheese Burger</div>
+          <div class="item-desc">Choice of chicken or beef patty, melted cheddar, lettuce, tomato, pickles</div>
+        </div>
+        <div class="item-price">210৳</div>
+      </div>
+      <div class="item">
+        <div class="item-left">
+          <div class="item-name">Beef Burger</div>
+          <div class="item-desc">Thick flame-grilled beef patty, lettuce, tomato, Beseats house sauce</div>
+        </div>
+        <div class="item-price">210৳</div>
+      </div>
+      <div class="item">
+        <div class="item-left">
+          <div class="item-name">Chicken Shawarma</div>
+          <div class="item-desc">Spiced grilled chicken, tahini, vegetables, pita wrap</div>
+        </div>
+        <div class="item-price">140৳</div>
+      </div>
+      <div class="item">
+        <div class="item-left">
+          <div class="item-name">Beef Shawarma</div>
+          <div class="item-desc">Slow-cooked beef, sumac onions, garlic sauce, pita wrap</div>
+        </div>
+        <div class="item-price">150৳</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider reveal">
+    <div class="divider-line"></div>
+    <div class="divider-dot"></div>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- FRENCH FRIES -->
+  <div class="category reveal">
+    <div class="cat-header">
+      <span class="cat-name">French Fries</span>
+      <div class="cat-line"></div>
+    </div>
+    <div class="item-grid">
+      <div class="item">
+        <div class="item-left">
+          <div class="item-name">Small Fries</div>
+          <div class="item-desc">Classic cut, lightly salted</div>
+        </div>
+        <div class="item-price">90৳</div>
+      </div>
+      <div class="item">
+        <div class="item-left">
+          <div class="item-name">Medium Fries</div>
+          <div class="item-desc">Classic cut, lightly salted</div>
+        </div>
+        <div class="item-price">150৳</div>
+      </div>
+      <div class="item">
+        <div class="item-left">
+          <div class="item-name">Large Fries</div>
+          <div class="item-desc">Classic cut, lightly salted</div>
+        </div>
+        <div class="item-price">250৳</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider reveal">
+    <div class="divider-line"></div>
+    <div class="divider-dot"></div>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- POUND CAKES -->
+  <div class="category reveal">
+    <div class="cat-header">
+      <span class="cat-name">Pound Cakes</span>
+      <div class="cat-line"></div>
+    </div>
+    <div class="item-grid">
+      <div class="item">
+        <div class="item-left">
+          <div class="item-name">Chocolate Pound Cake</div>
+          <div class="item-desc">Rich, dense chocolate cake, light glaze</div>
+        </div>
+        <div class="item-price">220৳</div>
+      </div>
+      <div class="item">
+        <div class="item-left">
+          <div class="item-name">Vanilla Pound Cake</div>
+          <div class="item-desc">Moist vanilla sponge, subtle almond flavor</div>
+        </div>
+        <div class="item-price">200৳</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="reveal" style="text-align:center;font-size:0.72rem;color:var(--muted);margin-top:1rem;">* All prices inclusive of taxes</p>
+</section>
+
+<!-- ORDER CTA -->
+<section class="order-section">
+  <p class="section-label">Ready to eat?</p>
+  <h2 class="order-title">Place your order</h2>
+  <p class="order-sub">Call us directly or find us on Facebook — we'll handle the rest.</p>
+  <div class="order-btns">
+    <a href="tel:01798690694" class="btn btn-gold">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.05 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16l.92.92z"/></svg>
+      01798-690694
+    </a>
+    <a href="tel:01621007785" class="btn btn-ghost">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.05 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16l.92.92z"/></svg>
+      01621-007785
+    </a>
+    <a href="https://facebook.com/BeseatsHDhaka" target="_blank" class="btn btn-ghost">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      @BeseatsHDhaka
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <strong>Beseats</strong> · Dhaka, Bangladesh · <a href="http://www.beseats.bd">beseats.bd</a></p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
